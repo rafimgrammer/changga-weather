@@ -87,20 +87,20 @@ export function CitySearch({ autoFocus = false }: { autoFocus?: boolean }) {
 
   return (
     <div className="city-search">
-      {/* 주소 쪽지: 줄 위에 동네 이름을 적고, 귀퉁이 우표를 누르면 지금 있는 곳 */}
-      <div className="addr-card">
-        <span className="addr-tape" aria-hidden="true" />
-        <label className="addr-label" htmlFor={`${listId}-input`}>
-          받는 동네
-        </label>
-        <div className="addr-line">
-        <input
+      {/* 검색: 밑줄 한 줄 + 옆에 작은 "지금 여기" */}
+      <label className="find-label" htmlFor={`${listId}-input`}>
+        동네 이름
+      </label>
+      <div className="find-row">
+        <div className="find-line">
+          {Icon.search}
+          <input
           id={`${listId}-input`}
           ref={input}
           autoFocus={autoFocus}
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="양평, 봉평면, 강남 신사…"
+          placeholder="예) 양평, 봉평면, 강남 신사"
           autoComplete="off"
           role="combobox"
           aria-expanded={!!results?.length}
@@ -121,37 +121,25 @@ export function CitySearch({ autoFocus = false }: { autoFocus?: boolean }) {
         />
           {status === 'loading' && <span className="spinner" aria-label="찾는 중" />}
         </div>
-        <div className="addr-foot">
-          <p className="addr-note">
-            {geoMsg ? (
-              <span className="geo-msg" role="status">
-                {geoMsg}
-              </span>
-            ) : (
-              <>
-                동네 이름을 적거나,
-                <br />
-                우표를 누르면 지금 있는 곳 창문을 열어요.
-                <small>위치는 날씨 볼 때만 쓰고 저장하지 않아요.</small>
-              </>
-            )}
-          </p>
-          <button
-            type="button"
-            className="stamp"
-            onClick={useMyLocation}
-            disabled={geoBusy}
-            onPointerEnter={() => prefetch('/city/here')}
-            aria-label="내 위치로 창문 열기"
-          >
-            <span className="stamp-inner">
-              <i aria-hidden="true">창가 우편</i>
-              {Icon.pin}
-              <b>{geoBusy ? '찾는 중' : '지금 여기'}</b>
-            </span>
-          </button>
-        </div>
+        <button
+          type="button"
+          className="here-btn"
+          onClick={useMyLocation}
+          disabled={geoBusy}
+          onPointerEnter={() => prefetch('/city/here')}
+          aria-label="내 위치로 창문 열기"
+        >
+          {Icon.pin}
+          {geoBusy ? '찾는 중…' : '지금 여기'}
+        </button>
       </div>
+      {geoMsg ? (
+        <p className="find-note geo-msg" role="status">
+          {geoMsg}
+        </p>
+      ) : (
+        <p className="find-note">위치는 날씨를 볼 때만 쓰고 저장하지 않아요.</p>
+      )}
 
       <ul className="results" id={`${listId}-list`} role="listbox" aria-label="검색 결과">
         <AnimatePresence>
