@@ -1,18 +1,21 @@
 import { useEffect, useState } from 'react';
 import { useSound } from '../context/SoundContext';
 import { useToast } from '../context/ToastContext';
+import { kakaoEnabled, preloadKakao, shareToKakao } from '../lib/kakao';
 import { drawShareCard, type ShareCardData } from '../lib/shareImage';
 import { MagnetButton } from './ui';
 
-/** 공유: 오늘의 날씨 카드 이미지 저장 · 링크 복사 */
+/** 공유: 카카오톡으로 보내기 · 오늘의 날씨 카드 이미지 저장 · 링크 복사 */
 export function ShareSheet({ data, link }: { data: ShareCardData; link: string | null }) {
   const [img, setImg] = useState<string | null>(null);
   const [blob, setBlob] = useState<Blob | null>(null);
   const [copied, setCopied] = useState(false);
+  const [sending, setSending] = useState(false);
   const toast = useToast();
   const { sfx } = useSound();
 
   useEffect(() => {
+    preloadKakao();
     let alive = true;
     void drawShareCard(data).then((c) => {
       if (!alive) return;
@@ -47,6 +50,26 @@ export function ShareSheet({ data, link }: { data: ShareCardData; link: string |
     toast('이미지를 저장했어요.');
   };
 
+  // 카카오톡: 카드 이미지 + 한 줄 + [창문 열어 보기] 버튼.
+  // 내 위치로 연 창문은 위치를 지키려고 동네 링크 대신 첫 화면 링크를 보냄
+  const kakao = async () => {
+    setSending(true);
+    try {
+      await shareToKakao({
+        title: `${data.city} · ${Math.round(data.temp)}° ${data.desc.split(' · ')[0]}`,
+        description: data.line,
+        link: link ?? `${location.origin}${location.pathname}`,
+        image: blob,
+        fileName: filename,
+      });
+      sfx('chime');
+    } catch {
+      toast('카카오톡을 열지 못했어요. 잠시 뒤에 다시 해 보거나 링크를 복사해 주세요.');
+    } finally {
+      setSending(false);
+    }
+  };
+
   const copy = async () => {
     if (!link) return;
     try {
@@ -75,6 +98,14 @@ export function ShareSheet({ data, link }: { data: ShareCardData; link: string |
         {img ? <img src={img} alt={`${data.city} ${Math.round(data.temp)}° 오늘의 날씨 카드`} /> : <div className="skeleton share-skel" aria-label="카드 그리는 중" />}
       </div>
       <div className="share-actions">
+        {kakaoEnabled() && (
+          <button type="button" className="kakao-btn" onClick={kakao} disabled={sending}>
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.4.3.7.6.5l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z" />
+            </svg>
+            {sending ? '여는 중…' : '카카오톡으로 보내기'}
+          </button>
+        )}
         <MagnetButton onClick={save} disabled={!blob}>
           이미지로 저장
         </MagnetButton>

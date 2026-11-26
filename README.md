@@ -28,6 +28,17 @@ npm run preview  # 빌드 결과 미리 보기
 
 - 배포 주소: https://changga-weather.netlify.app/
 
+### 카카오톡 공유 설정
+
+공유 시트의 "카카오톡으로 보내기" 버튼은 카카오 JavaScript 키가 있을 때만 나타납니다.
+
+1. [카카오 개발자 콘솔](https://developers.kakao.com/) → 내 애플리케이션 → **앱 키**에서 **JavaScript 키**를 복사합니다.
+2. **플랫폼 → Web → 사이트 도메인**에 `https://changga-weather.netlify.app`(그리고 개발용 `http://localhost:5173`)을 등록합니다.
+3. Netlify → Site configuration → **Environment variables**에 `VITE_KAKAO_JS_KEY` = JavaScript 키를 추가하고 다시 배포합니다.
+4. 내 컴퓨터에서 쓸 때는 `.env.example`을 `.env.local`로 복사해 키를 넣습니다 (`.env.local`은 git에 올라가지 않습니다).
+
+보낼 때는 공유 카드 이미지를 카카오 서버에 올려 메시지에 붙이고, 이미지 올리기가 실패하면 글자 메시지로 보냅니다.
+
 ## 공모전 조건 체크
 
 - 날씨: Open-Meteo 예보 API와 지오코딩 API(language=ko)만 씁니다. API 키 없이 브라우저에서 바로 호출합니다.
@@ -68,6 +79,10 @@ src/
     audio.ts                 Web Audio로 합성한 빗소리·바람·새·귀뚜라미·천둥
     shareImage.ts            공유용 카드 이미지를 캔버스로 그림 (창문에 쓴 글씨 포함)
   data/dong.json             읍·면·동 3,559곳의 중심 좌표 (scripts/gen-dong.mjs로 생성)
+public/
+  icon-*.jpg, favicon-32.jpg, apple-touch-icon.jpg   아이콘 (탭·홈 화면·링크 미리보기)
+design/
+  icon.svg                   아이콘 원본
 scripts/
   gen-dong.mjs               행정동 경계 → dong.json 만들기 (`npm run gen:dong -- ver20261001`)
 ```

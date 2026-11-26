@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- 벽: 따뜻한 종이색, 창 뒤로 은은한 빛 -->
+    <radialGradient id="wall" cx="50%" cy="42%" r="75%">
+      <stop offset="0" stop-color="#fbf1df"/>
+      <stop offset="0.6" stop-color="#efe2ca"/>
+      <stop offset="1" stop-color="#ddc9a8"/>
+    </radialGradient>
+    <!-- 하늘: 위는 맑은 파랑, 아래는 해 뜨는 살구빛 -->
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4f86cf"/>
+      <stop offset="0.45" stop-color="#86b9e6"/>
+      <stop offset="0.78" stop-color="#f3c6a0"/>
+      <stop offset="1" stop-color="#f7a97a"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff6d8" stop-opacity="1"/>
+      <stop offset="0.35" stop-color="#ffe39a" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sun" cx="0.42" cy="0.38" r="0.65">
+      <stop offset="0" stop-color="#fff8dc"/>
+      <stop offset="0.55" stop-color="#ffd76b"/>
+      <stop offset="1" stop-color="#f6b443"/>
+    </radialGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9a6844"/>
+      <stop offset="1" stop-color="#6e4428"/>
+    </linearGradient>
+    <linearGradient id="woodSash" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7b4c2e"/>
+      <stop offset="1" stop-color="#a06e48"/>
+    </linearGradient>
+    <linearGradient id="sill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a87650"/>
+      <stop offset="1" stop-color="#734729"/>
+    </linearGradient>
+    <!-- 열린 창 유리에 비친 하늘 -->
+    <linearGradient id="openGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e6f3fc"/>
+      <stop offset="0.55" stop-color="#a9d2f1"/>
+      <stop offset="1" stop-color="#f8d3b3"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="22" stdDeviation="22" flood-color="#5a3a1c" flood-opacity="0.32"/>
+    </filter>
+    <clipPath id="glassClip"><rect x="318" y="248" width="388" height="452" rx="6"/></clipPath>
+  </defs>
+
+  <!-- 벽 -->
+  <rect width="1024" height="1024" fill="url(#wall)"/>
+  <!-- 창에서 새어 나오는 빛 -->
+  <ellipse cx="512" cy="500" rx="470" ry="440" fill="#fff4dc" opacity="0.55" filter="url(#soft)"/>
+
+  <g transform="translate(512 520) scale(1.36) translate(-556 -530)">
+  <!-- 창틀 (그림자 포함) -->
+  <g filter="url(#shadow)">
+    <rect x="286" y="216" width="452" height="516" rx="26" fill="url(#wood)"/>
+  </g>
+  <rect x="300" y="230" width="424" height="488" rx="16" fill="#5e3a22"/>
+
+  <!-- 창 너머 하늘 -->
+  <g clip-path="url(#glassClip)">
+    <rect x="318" y="248" width="388" height="452" fill="url(#sky)"/>
+    <!-- 해 + 번지는 빛 -->
+    <circle cx="560" cy="560" r="170" fill="url(#sunGlow)"/>
+    <circle cx="560" cy="560" r="62" fill="url(#sun)"/>
+    <!-- 먼 언덕 -->
+    <path d="M318 640 Q400 600 470 626 T610 612 T706 628 V700 H318 Z" fill="#d98f6e" opacity="0.55"/>
+    <path d="M318 672 Q430 640 520 664 T706 656 V700 H318 Z" fill="#c4775a" opacity="0.6"/>
+    <!-- 구름 -->
+    <g fill="#fff" opacity="0.95">
+      <ellipse cx="402" cy="352" rx="62" ry="24"/>
+      <ellipse cx="380" cy="338" rx="30" ry="24"/>
+      <ellipse cx="420" cy="330" rx="36" ry="30"/>
+    </g>
+    <g fill="#fff" opacity="0.8">
+      <ellipse cx="640" cy="420" rx="48" ry="17"/>
+      <ellipse cx="626" cy="408" rx="22" ry="18"/>
+      <ellipse cx="654" cy="404" rx="26" ry="20"/>
+    </g>
+    <!-- 새 두 마리 -->
+    <g fill="none" stroke="#3d4f72" stroke-width="5" stroke-linecap="round" opacity="0.7">
+      <path d="M486 300 q12 -12 24 0 q12 -12 24 0"/>
+      <path d="M540 332 q8 -8 16 0 q8 -8 16 0"/>
+    </g>
+  </g>
+
+  <!-- 왼쪽 창짝: 닫혀 있는 유리 (살짝 반사) -->
+  <g>
+    <rect x="318" y="248" width="194" height="452" fill="none" stroke="#7a4c2c" stroke-width="18"/>
+    <rect x="327" y="257" width="176" height="434" fill="url(#shine)" opacity="0.35"/>
+    <rect x="318" y="466" width="194" height="14" fill="#7a4c2c"/>
+  </g>
+
+  <!-- 창틀 가운데 세로 기둥 -->
+  <rect x="503" y="240" width="18" height="470" fill="#6b4227"/>
+
+  <!-- 오른쪽 창짝: 바깥으로 활짝 열림 (원근) -->
+  <g>
+    <path d="M721 246 L862 290 L862 664 L721 704 Z" fill="url(#woodSash)"/>
+    <path d="M737 270 L848 304 L848 476 L737 456 Z" fill="url(#openGlass)"/>
+    <path d="M737 476 L848 492 L848 650 L737 682 Z" fill="url(#openGlass)"/>
+    <path d="M745 282 L800 300 L760 440 L745 436 Z" fill="#fff" opacity="0.35"/>
+    <!-- 손잡이 -->
+    <circle cx="845" cy="478" r="8" fill="#e9c98a"/>
+  </g>
+
+  <!-- 창턱 -->
+  <rect x="250" y="716" width="524" height="40" rx="10" fill="url(#sill)"/>
+  <rect x="250" y="716" width="524" height="8" rx="4" fill="#c2916a" opacity="0.7"/>
+
+  <!-- 창턱 위 작은 화분 -->
+  <g>
+    <path d="M318 640 q-26 -40 -6 -74 q18 26 14 70 z" fill="#6f9a5c"/>
+    <path d="M330 642 q4 -52 36 -70 q4 40 -26 72 z" fill="#86b06e"/>
+    <path d="M300 664 h64 l-8 52 h-48 z" fill="#d07a54"/>
+    <rect x="296" y="656" width="72" height="14" rx="4" fill="#e08f68"/>
+  </g>
+
+  <!-- 창틀에 붙인 메모지 -->
+  <g transform="rotate(-7 640 774)">
+    <rect x="584" y="742" width="118" height="96" rx="3" fill="#f6e39e"/>
+    <rect x="620" y="732" width="46" height="18" fill="#efe3c4" opacity="0.9"/>
+    <path d="M600 774 h80 M600 796 h64 M600 818 h72" stroke="#c8a85a" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  </g>
+</svg>
