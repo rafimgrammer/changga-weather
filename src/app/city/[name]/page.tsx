@@ -142,7 +142,7 @@ function CityView({ place, w, isHere }: { place: Place; w: Weather; isHere: bool
     c === 'rain' ? Math.max(0.35, Math.min(1, 0.35 + w.precip / 6)) :
     w.hours.slice(0, 2).some((h) => h.pop >= 60) ? 0.12 : 0;
 
-  const title = `${place.name} · ${Math.round(w.temp)}° ${CONDITION_LABEL[c]} · 오늘 뭐 입지`;
+  const title = `${place.name} · ${Math.round(w.temp)}° ${CONDITION_LABEL[c]} · 하늘, 열다`;
   useHead(title, `${place.name} 오늘 날씨: ${line} 추천 코디는 ${outfit.headline}.`);
 
   const placeSub = isHere ? '지금 있는 곳' : [place.admin1, place.country].filter(Boolean).join(' · ');

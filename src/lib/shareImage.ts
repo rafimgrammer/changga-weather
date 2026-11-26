@@ -116,7 +116,7 @@ export async function drawShareCard(d: ShareCardData): Promise<HTMLCanvasElement
   g.fillStyle = p.inkSoft;
   g.font = '400 24px "IBM Plex Sans KR", sans-serif';
   g.textAlign = 'right';
-  g.fillText('날씨 정보: Open-Meteo (CC BY 4.0) · 창가 날씨', W - 70, H - 36);
+  g.fillText('날씨 정보: Open-Meteo (CC BY 4.0) · 하늘, 열다', W - 70, H - 36);
   g.textAlign = 'left';
   return c;
 }

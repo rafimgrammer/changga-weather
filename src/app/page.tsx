@@ -5,13 +5,13 @@ import { useHead } from '../router/router';
 
 /** 첫 화면: 창문을 열 동네 고르기 */
 export default function HomePage() {
-  useHead('창가 날씨 · 오늘 뭐 입지', '오늘 날씨에 맞춰 옷 · 음악 · 먹을거 · 할 일을 골라 주는 창가 날씨.');
+  useHead('하늘, 열다 · 창문을 열면 오늘이 보여요', '창문을 열면 오늘 날씨에 맞는 옷 · 음악 · 먹을거 · 할 일이 창가에 붙어 있어요. 하늘, 열다.');
   return (
     <div className="page home">
       <Window compact>
         <div className="glass-text home-glass">
           <motion.h1 initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ delay: 0.2 }}>
-            창가 날씨
+            하늘, 열다
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}>
             창문을 열면 오늘 입을 옷, 들을 노래,

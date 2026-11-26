@@ -10,14 +10,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <PaperTexture />
       <div className="shell">
         <header className="topbar">
-          <Link to="/" className="brand" aria-label="창가 날씨 첫 화면">
+          <Link to="/" className="brand" aria-label="하늘, 열다 첫 화면">
             <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">
               <rect x="6" y="6" width="52" height="52" rx="6" fill="currentColor" />
               <rect x="13" y="13" width="38" height="38" fill="var(--sky-bottom)" />
               <rect x="30" y="13" width="4" height="38" fill="currentColor" />
               <rect x="13" y="30" width="38" height="4" fill="currentColor" />
             </svg>
-            창가 날씨
+            하늘, 열다
           </Link>
           <SoundToggle />
         </header>

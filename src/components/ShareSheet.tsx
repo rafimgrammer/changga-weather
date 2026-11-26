@@ -26,7 +26,7 @@ export function ShareSheet({ data, link }: { data: ShareCardData; link: string |
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const filename = `창가날씨-${data.city}.png`;
+  const filename = `하늘열다-${data.city}.png`;
 
   const save = async () => {
     if (!blob) return;

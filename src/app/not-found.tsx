@@ -2,7 +2,7 @@ import { Link, useHead } from '../router/router';
 
 /** 404 (Next.js의 not-found.tsx 역할) */
 export default function NotFound({ what = '그런 창문' }: { what?: string }) {
-  useHead('창문을 못 찾았어요 · 창가 날씨');
+  useHead('창문을 못 찾았어요 · 하늘, 열다');
   return (
     <div className="page state-page">
       <svg className="state-art" width="140" height="120" viewBox="0 0 140 120" aria-hidden="true">
