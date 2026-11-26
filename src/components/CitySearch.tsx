@@ -9,7 +9,7 @@ import { loadRecent, placeKey, removeRecent } from '../lib/recent';
 import { Link, navigate, placeHref } from '../router/router';
 import { prefetch } from '../router/routes';
 import { RegionPicker } from './RegionPicker';
-import { Icon, MagnetButton } from './ui';
+import { Icon } from './ui';
 
 const GEO_MSG: Record<GeoFailure, string> = {
   denied: '위치 권한이 꺼져 있어요. 어느 동네 창문을 열까요?',
@@ -87,29 +87,20 @@ export function CitySearch({ autoFocus = false }: { autoFocus?: boolean }) {
 
   return (
     <div className="city-search">
-      <MagnetButton className="geo-btn" onClick={useMyLocation} disabled={geoBusy} onPointerEnter={() => prefetch('/city/here')}>
-        {Icon.pin}
-        {geoBusy ? '창문 찾는 중…' : '내 위치로 창문 열기'}
-      </MagnetButton>
-      {geoMsg && (
-        <p className="geo-msg" role="status">
-          {geoMsg}
-        </p>
-      )}
-      <p className="privacy">위치는 이 브라우저 안에서 날씨를 불러올 때만 쓰고, 저장하거나 다른 곳에 보내지 않아요.</p>
-
-      <div className="search-box">
-        {Icon.search}
-        <label className="sr-only" htmlFor={`${listId}-input`}>
-          도시 이름으로 찾기
+      {/* 주소 쪽지: 줄 위에 동네 이름을 적고, 귀퉁이 우표를 누르면 지금 있는 곳 */}
+      <div className="addr-card">
+        <span className="addr-tape" aria-hidden="true" />
+        <label className="addr-label" htmlFor={`${listId}-input`}>
+          받는 동네
         </label>
+        <div className="addr-line">
         <input
           id={`${listId}-input`}
           ref={input}
           autoFocus={autoFocus}
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="동네 이름으로 찾기 (예: 양평, 봉평면, 강남 신사)"
+          placeholder="양평, 봉평면, 강남 신사…"
           autoComplete="off"
           role="combobox"
           aria-expanded={!!results?.length}
@@ -128,7 +119,38 @@ export function CitySearch({ autoFocus = false }: { autoFocus?: boolean }) {
             }
           }}
         />
-        {status === 'loading' && <span className="spinner" aria-label="찾는 중" />}
+          {status === 'loading' && <span className="spinner" aria-label="찾는 중" />}
+        </div>
+        <div className="addr-foot">
+          <p className="addr-note">
+            {geoMsg ? (
+              <span className="geo-msg" role="status">
+                {geoMsg}
+              </span>
+            ) : (
+              <>
+                동네 이름을 적거나,
+                <br />
+                우표를 누르면 지금 있는 곳 창문을 열어요.
+                <small>위치는 날씨 볼 때만 쓰고 저장하지 않아요.</small>
+              </>
+            )}
+          </p>
+          <button
+            type="button"
+            className="stamp"
+            onClick={useMyLocation}
+            disabled={geoBusy}
+            onPointerEnter={() => prefetch('/city/here')}
+            aria-label="내 위치로 창문 열기"
+          >
+            <span className="stamp-inner">
+              <i aria-hidden="true">창가 우편</i>
+              {Icon.pin}
+              <b>{geoBusy ? '찾는 중' : '지금 여기'}</b>
+            </span>
+          </button>
+        </div>
       </div>
 
       <ul className="results" id={`${listId}-list`} role="listbox" aria-label="검색 결과">
