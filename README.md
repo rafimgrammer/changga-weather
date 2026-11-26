@@ -3,6 +3,8 @@
 오늘 날씨에 맞춰 **옷 · 음악 · 먹을거 · 할 일**을 골라 주는 웹앱입니다.
 나무 창틀 너머로 실제 하늘이 보이고, 추천은 창가에 붙인 메모지로 나타납니다.
 
+**🔗 바로 가기: https://changga-weather.netlify.app/**
+
 ## 실행
 
 ```bash
@@ -23,6 +25,8 @@ npm run preview  # 빌드 결과 미리 보기
 - Node 버전: 22
 
 `main` 브랜치에 푸시할 때마다 Netlify가 다시 빌드해서 배포합니다.
+
+- 배포 주소: https://changga-weather.netlify.app/
 
 ## 공모전 조건 체크
 
